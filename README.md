@@ -16,7 +16,7 @@ Display-first nurse-to-nurse communication, with a bedside observation capture f
 
 **Hospital readiness:** the prototype uses synthetic data. A real deployment needs platform-use approval, nurse co-design, security/regulatory assessment, managed identity/devices, EHR integration and a supervised pilot; see SPEC §13. Existing connected monitors should use their direct integrations rather than camera transcription.
 
-**Live site:** <https://hospitalos.mikohur.me> is the project page with an animated concept of the glasses display (`prototype/web/`, served by the Cloudflare Worker in `prototype/worker/`; deploy with `npx wrangler deploy` from `prototype/`).
+**Live site:** <https://hospitalos.mikohur.me> is the project page with an animated concept of the glasses display (`prototype/web/`, served by the Cloudflare Worker in `prototype/worker/`; deploy with `npx wrangler deploy` from `prototype/`, which runs `npm run build:web` to bundle `web-src/` into `web/app.js`).
 
 ## Repo
 

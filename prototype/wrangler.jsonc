@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "hospitalos",
   "main": "worker/index.ts",
+  "build": { "command": "npm run build:web" },
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "assets": { "directory": "web", "binding": "ASSETS", "run_worker_first": true },

@@ -4,11 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>HospitalOS: help without leaving the bedside</title>
-  <meta name="description" content="Nurse-to-nurse requests, messages and verified bedside readings on Meta Ray-Ban Display glasses. Built at Junction 2026." />
-  <meta name="theme-color" content="#0a0b0b" />
+  <meta name="description" content="Nurse-to-nurse requests and verified bedside readings on Meta Ray-Ban Display glasses. Built at Junction 2026." />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111312'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='%2350d6a5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23032A46'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='%23B8FBEE' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
@@ -21,175 +22,131 @@
         <a href="#privacy">Privacy</a>
         <a href="#about">About</a>
       </nav>
-      <a class="nav-gh" href="https://github.com/itsmixu/HospitalOS">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-ghost" href="https://github.com/itsmixu/HospitalOS">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <div class="hero-head wrap">
-        <p class="eyebrow"><span class="dot"></span>Junction 2026 · Meta wearables challenge</p>
-        <h1 class="display">Help, without leaving<br />the bedside.</h1>
-      </div>
-
-      <figure class="glasses" aria-label="Animated concept of the HospitalOS display inside the right lens of Meta Ray-Ban Display glasses">
-        <div class="scene" aria-hidden="true">
-          <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+    <!-- 1. Hero -->
+    <section class="hero wrap">
+      <div class="stage" id="stage">
+        <div class="stage-bg" aria-hidden="true"><i class="beam"></i><i class="arc"></i><i class="grain"></i></div>
+        <div class="glasses-host" id="glassesHost" role="img" aria-label="3D model of display glasses seen from behind, with the HospitalOS interface playing in the right lens"></div>
+        <div class="stage-top">
+          <p class="kicker">Junction 2026 · Meta wearables</p>
+          <p class="kicker mono" id="stepNum">01 / 08</p>
         </div>
-        <svg class="frame" viewBox="0 0 1600 900" aria-hidden="true">
-          <defs>
-            <path id="lensPath" d="M520 176 C760 150 1000 141 1152 160 C1212 168 1236 206 1230 262 L1194 690 C1187 750 1150 781 1090 786 C920 799 720 799 600 786 C545 779 509 746 500 690 L455 272 C448 206 470 181 520 176 Z" />
-            <linearGradient id="acetate" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#3a3b3f" />
-              <stop offset=".14" stop-color="#17181a" />
-              <stop offset=".75" stop-color="#070708" />
-              <stop offset="1" stop-color="#101113" />
-            </linearGradient>
-            <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#3a3c40" />
-              <stop offset=".5" stop-color="#0c0c0d" />
-              <stop offset="1" stop-color="#1d1e21" />
-            </linearGradient>
-            <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#fff" stop-opacity=".14" />
-              <stop offset=".35" stop-color="#fff" stop-opacity=".02" />
-              <stop offset=".6" stop-color="#fff" stop-opacity="0" />
-              <stop offset="1" stop-color="#fff" stop-opacity=".05" />
-            </linearGradient>
-            <linearGradient id="tint" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#0d1318" stop-opacity=".34" />
-              <stop offset="1" stop-color="#1a232b" stop-opacity=".22" />
-            </linearGradient>
-            <linearGradient id="hinge" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#2b2c30" />
-              <stop offset=".5" stop-color="#0d0d0f" />
-              <stop offset="1" stop-color="#1a1b1e" />
-            </linearGradient>
-            <clipPath id="lensClip"><use href="#lensPath" /></clipPath>
-            <filter id="drop" x="-10%" y="-10%" width="120%" height="130%">
-              <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".55" />
-            </filter>
-          </defs>
-
-          <g clip-path="url(#lensClip)">
-            <rect width="1600" height="900" fill="url(#tint)" />
-            <rect width="1600" height="900" fill="url(#sheen)" />
-            <path stroke="#fff" stroke-opacity=".07" stroke-width="1.2" d="M1060 520 L1210 430 M1050 540 L1208 446 M1040 560 L1206 462 M1030 580 L1204 478 M1020 600 L1202 494 M1010 620 L1200 510 M1000 640 L1198 526 M990 660 L1196 542 M980 680 L1194 558" />
-          </g>
-
-          <g filter="url(#drop)">
-            <path fill="url(#acetate)" d="M-40 128 C120 104 300 92 470 96 L452 250 C420 228 380 222 330 230 C240 244 150 262 40 300 L-40 320 Z" />
-            <path fill="url(#hinge)" d="M1236 82 L1540 64 C1590 62 1640 74 1660 96 L1660 300 C1540 312 1420 326 1318 338 Z" />
-            <path fill="url(#hinge)" stroke="#fff" stroke-opacity=".06" stroke-width="1.5" d="M1395 110 L1520 102 C1532 101 1540 110 1540 122 L1540 270 C1540 282 1532 290 1520 291 L1395 300 C1383 301 1375 293 1375 281 L1375 130 C1375 118 1383 111 1395 110 Z" />
-            <path fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="2" d="M1395 112 L1520 104" />
-            <path fill="url(#acetate)" fill-rule="evenodd" d="M450 94 C760 69 1060 61 1212 80 C1302 90 1332 160 1322 252 L1286 712 C1273 822 1200 866 1090 869 C920 881 720 881 590 869 C480 859 424 801 414 722 L368 282 C358 160 380 101 450 94 Z M520 176 C760 150 1000 141 1152 160 C1212 168 1236 206 1230 262 L1194 690 C1187 750 1150 781 1090 786 C920 799 720 799 600 786 C545 779 509 746 500 690 L455 272 C448 206 470 181 520 176 Z" />
-            <path fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1.5" d="M450 94 C760 69 1060 61 1212 80 C1302 90 1332 160 1322 252 L1286 712 C1273 822 1200 866 1090 869 C920 881 720 881 590 869 C480 859 424 801 414 722 L368 282 C358 160 380 101 450 94 Z" />
-            <path fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.5" d="M440 100 C760 74 1060 66 1210 85 C1270 92 1305 120 1316 170" />
-            <path fill="none" stroke="#fff" stroke-opacity=".10" stroke-width="2" d="M-40 132 C120 108 300 96 440 100" />
-            <use href="#lensPath" fill="none" stroke="url(#rim)" stroke-width="9" />
-            <use href="#lensPath" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="1.5" />
-          </g>
-        </svg>
-
-        <div class="hud" aria-hidden="true"><div class="hud-screen" id="hud"></div></div>
-      </figure>
-
-      <div class="rail wrap" aria-hidden="true">
-        <ol class="rail-steps" id="rail">
-          <li>Listen</li><li>Review</li><li>Delivered</li><li>Accepted</li><li>Capture</li><li>Confirm</li><li>Done</li>
-        </ol>
+        <div class="stage-bottom">
+          <h1 class="display">Help, <em>without</em><br />leaving the bedside.</h1>
+          <div class="step-card" id="stepCard" aria-live="polite">
+            <p class="step-name" id="stepName">Home</p>
+            <p class="step-text" id="stepText">Free or busy at a glance. Requests and messages one tap away.</p>
+          </div>
+        </div>
       </div>
 
-      <div class="hero-foot wrap">
-        <p class="lede">
-          HospitalOS puts nurse-to-nurse requests, short messages and verified instrument readings
-          on Meta Ray-Ban Display glasses. One glance shows who received a request, who is coming
-          and when the task is done.
+      <div class="intro" data-reveal>
+        <p class="intro-lede">
+          HospitalOS is a ward app for <strong>Meta Ray-Ban Display</strong> glasses. Nurses ask colleagues for help,
+          see who is coming, and capture bedside readings, without taking out a phone.
         </p>
-        <p class="concept">Concept animation of the prototype's display flow · synthetic data</p>
-      </div>
-    </section>
-
-    <section class="section wrap" id="problem">
-      <div class="sec-head">
-        <p class="sec-num">01 · Problem</p>
-        <h2 class="sec-title">Nurses ask for help all shift, and rarely know whether it is coming.</h2>
-      </div>
-      <div class="cols-3">
-        <article class="point">
-          <h3>Hands are busy</h3>
-          <p>Gloved hands, a patient to hold, equipment to steady. Taking out a phone or walking to a station breaks the task in progress.</p>
-        </article>
-        <article class="point">
-          <h3>Sent is not seen</h3>
-          <p>A call or a page leaves you guessing. Received, accepted and completed are different facts, and they should look different.</p>
-        </article>
-        <article class="point">
-          <h3>Readings get retyped</h3>
-          <p>Some bedside instruments still show values that someone has to read, remember and type in later, away from the patient.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section wrap" id="how">
-      <div class="sec-head">
-        <p class="sec-num">02 · How it works</p>
-        <h2 class="sec-title">One decision per card. Two or three actions. Nothing that needs a phone.</h2>
-      </div>
-      <ol class="steps">
-        <li><span class="n">01</span><h3>Ask by voice or tap</h3><p>"Two nurses to my room." The ward server routes to free colleagues assigned to that patient. Nothing sends until you confirm.</p></li>
-        <li><span class="n">02</span><h3>See it arrive</h3><p>Delivered means a colleague's glasses received it. It is never shown as acceptance.</p></li>
-        <li><span class="n">03</span><h3>Know who is coming</h3><p>Acceptance claims the task by name. Declines and cancellations stay distinct.</p></li>
-        <li><span class="n">04</span><h3>Capture a reading</h3><p>Look at a supported monitor. The camera reads a few frames, then stops. Uncertain digits mean Retry, never a guess.</p></li>
-        <li><span class="n">05</span><h3>Confirm, then share</h3><p>The nurse checks values, units and patient. A reading travels with a request only when attached.</p></li>
-        <li><span class="n">06</span><h3>Close it explicitly</h3><p>Completion is a deliberate action, never inferred from arrival, silence or a lost connection.</p></li>
-      </ol>
-    </section>
-
-    <section class="section wrap" id="privacy">
-      <div class="sec-head">
-        <p class="sec-num">03 · Privacy</p>
-        <h2 class="sec-title">Privacy is routing you can inspect, not a promise.</h2>
-      </div>
-      <div class="privacy">
-        <ul class="principles">
-          <li><h3>Off by default</h3><p>Camera and microphone stay off until a nurse starts a capture or a short voice command. No ambient listening, face recognition or staff tracking.</p></li>
-          <li><h3>Local first</h3><p>OCR and speech are designed to run on the phone or a ward-local computer. The core workflow needs no cloud model.</p></li>
-          <li><h3>Per-person views</h3><p>The ward server sends each person only what they may see. The ward overview gets rooms and status, with no patient details.</p></li>
-          <li><h3>People decide</h3><p>No diagnosis, no alarms, no inferred care. Every reading and every completed task comes from an explicit confirmation.</p></li>
-        </ul>
-        <table class="routing">
-          <caption>Where data goes</caption>
-          <thead><tr><th>Data</th><th>Goes to</th><th>Kept</th></tr></thead>
-          <tbody>
-            <tr><td>Camera frames</td><td>Phone memory only</td><td>Released on stop</td></tr>
-            <tr><td>Cropped reading</td><td>Phone, for review</td><td>Until confirm or discard</td></tr>
-            <tr><td>Command audio</td><td>Phone or ward-local recogniser</td><td>Until the text is reviewed</td></tr>
-            <tr><td>Message text</td><td>Sender and named recipient</td><td>Session</td></tr>
-            <tr><td>Confirmed reading</td><td>Assigned staff, if attached</td><td>Local until reset</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="section wrap" id="about">
-      <div class="sec-head">
-        <p class="sec-num">04 · About</p>
-        <h2 class="sec-title">Built in a weekend, scoped for a ward.</h2>
-      </div>
-      <div class="about">
-        <div class="about-text">
-          <p>HospitalOS was built at Junction 2026 for Meta's wearables challenge: everyday, hands-free, first-person value. We chose ward nurses because their hands are busy all shift and their most common request, "can someone help me", rarely gets a clear answer.</p>
-          <p>The prototype runs on real Ray-Ban Display glasses through Meta's Wearables Device Access Toolkit, with an Android companion app and a small TypeScript ward server. Voice commands are transcribed on the glasses and turned into ward actions that pass the same server permission checks as a tap.</p>
-        </div>
-        <dl class="stack">
-          <div><dt>Glasses</dt><dd>Meta Ray-Ban Display, DAT 1.0</dd></div>
-          <div><dt>Phone</dt><dd>Android, Kotlin, Compose</dd></div>
-          <div><dt>Ward server</dt><dd>TypeScript, WebSocket, zod</dd></div>
+        <dl class="intro-facts">
+          <div><dt>Built at</dt><dd>Junction 2026</dd></div>
+          <div><dt>Challenge</dt><dd>Meta wearables</dd></div>
           <div><dt>Data</dt><dd>Synthetic only</dd></div>
         </dl>
       </div>
-      <p class="disclaimer">A hackathon prototype using synthetic data only. It is not a medical device and has not been clinically validated. Real use would need nurse co-design, regulatory and data-protection assessment, hospital identity and EHR integration, and a supervised pilot.</p>
+    </section>
+
+    <!-- 2. Problem -->
+    <section class="section wrap" id="problem">
+      <header class="sec-head" data-reveal>
+        <p class="sec-tag"><span>01</span>The problem</p>
+        <h2 class="sec-title">Nurses ask for help all shift, and rarely know <em>whether it's coming.</em></h2>
+      </header>
+      <ol class="problems" data-reveal>
+        <li><span class="p-num">A</span><h3>Hands are busy</h3><p>Gloves on, a patient to hold, equipment to steady. Reaching for a phone breaks the task in progress.</p></li>
+        <li><span class="p-num">B</span><h3>Sent is not seen</h3><p>A call or a page leaves you guessing. Received, accepted and done are different facts, and should look different.</p></li>
+        <li><span class="p-num">C</span><h3>Readings get retyped</h3><p>Some bedside monitors still show numbers that someone has to remember and type in later, away from the patient.</p></li>
+      </ol>
+    </section>
+
+    <!-- 3. How it works: scroll-driven -->
+    <section class="section wrap" id="how">
+      <header class="sec-head" data-reveal>
+        <p class="sec-tag"><span>02</span>How it works</p>
+        <h2 class="sec-title">One request, from <em>"I need help"</em> to done.</h2>
+      </header>
+      <div class="scrolly">
+        <div class="scrolly-steps">
+          <article class="scrolly-step" data-scene="1" data-label="Listen"><span class="s-n">1</span><div><h3>Ask out loud</h3><p>Tap the glasses and say "two nurses to room 12". Speech is transcribed on the glasses, and nothing is sent yet.</p></div></article>
+          <article class="scrolly-step" data-scene="2" data-label="Review"><span class="s-n">2</span><div><h3>Check, then send</h3><p>The ward server picks colleagues who are free and assigned to that patient. You see who before anything leaves.</p></div></article>
+          <article class="scrolly-step" data-scene="3" data-label="Delivered"><span class="s-n">3</span><div><h3>See it arrive</h3><p>Delivered means their glasses received it. It is never presented as a promise to come.</p></div></article>
+          <article class="scrolly-step" data-scene="4" data-label="Accepted"><span class="s-n">4</span><div><h3>Know who's coming</h3><p>Acceptance is an explicit tap, shown by name. Declines and cancellations stay distinct.</p></div></article>
+          <article class="scrolly-step" data-scene="5" data-label="Capture"><span class="s-n">5</span><div><h3>Read the monitor</h3><p>Look at a supported display. The camera reads a few frames, then turns off. No continuous recording. <span class="tag">In development</span></p></div></article>
+          <article class="scrolly-step" data-scene="6" data-label="Confirm"><span class="s-n">6</span><div><h3>Confirm every value</h3><p>The nurse checks the numbers, units and patient. Uncertain digits mean Retry, never a guess.</p></div></article>
+          <article class="scrolly-step" data-scene="7" data-label="Done"><span class="s-n">7</span><div><h3>Close it explicitly</h3><p>The responder marks the task done. Completion is never inferred from arrival, silence or a lost connection.</p></div></article>
+        </div>
+        <div class="scrolly-view">
+          <div class="lens-panel">
+            <div class="stage-bg" aria-hidden="true"><i class="beam"></i><i class="grain"></i></div>
+            <canvas id="flat" width="640" height="640" aria-hidden="true"></canvas>
+            <p class="lens-label"><span class="dot"></span>Right lens · <span id="flatLabel">Listen</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Privacy -->
+    <section class="section wrap" id="privacy">
+      <header class="sec-head" data-reveal>
+        <p class="sec-tag"><span>03</span>Privacy</p>
+        <h2 class="sec-title">Designed so the glasses <em>see as little as possible.</em></h2>
+      </header>
+      <div class="bento" data-reveal>
+        <article class="tile tile-dark">
+          <div class="stage-bg" aria-hidden="true"><i class="beam"></i><i class="grain"></i></div>
+          <p class="tile-k">Default</p>
+          <h3>Camera and mic are off.</h3>
+          <p>They turn on only for a capture or a short command the nurse starts. No ambient listening, face recognition or staff tracking.</p>
+        </article>
+        <article class="tile"><p class="tile-k">Local first</p><h3>No cloud model needed.</h3><p>Reading and speech recognition are designed to run on the phone or a ward-local computer.</p></article>
+        <article class="tile"><p class="tile-k">Per person</p><h3>Everyone sees only their part.</h3><p>The ward overview gets rooms and status. Patient details go only to assigned staff.</p></article>
+        <article class="tile tile-wide">
+          <p class="tile-k">Where data goes</p>
+          <table class="routing">
+            <thead><tr><th>Data</th><th>Goes to</th><th>Kept</th></tr></thead>
+            <tbody>
+              <tr><td>Camera frames</td><td>Phone memory only</td><td>Released on stop</td></tr>
+              <tr><td>Command audio</td><td>Phone or ward-local recogniser</td><td>Until the text is reviewed</td></tr>
+              <tr><td>Message text</td><td>Sender and named recipient</td><td>Session</td></tr>
+              <tr><td>Confirmed reading</td><td>Assigned staff, if attached</td><td>Local until reset</td></tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="tile"><p class="tile-k">People decide</p><h3>No diagnosis. No alarms.</h3><p>Every reading and every finished task comes from an explicit confirmation by a nurse.</p></article>
+      </div>
+    </section>
+
+    <!-- 5. About -->
+    <section class="section wrap" id="about">
+      <header class="sec-head" data-reveal>
+        <p class="sec-tag"><span>04</span>About</p>
+        <h2 class="sec-title">Built in a weekend, <em>scoped for one ward.</em></h2>
+      </header>
+      <div class="about" data-reveal>
+        <div class="about-text">
+          <p>HospitalOS was built at Junction 2026 for Meta's wearables challenge: everyday, hands-free, first-person value. We picked ward nurses because their hands are busy all shift, and their most common request, "can someone help me?", rarely gets a clear answer.</p>
+          <p>The prototype ran on real Ray-Ban Display glasses through Meta's Wearables Device Access Toolkit, with an Android companion app and a small TypeScript ward server. Voice commands become ward actions that pass the same permission checks as a tap.</p>
+        </div>
+        <dl class="stack">
+          <div><dt>Glasses</dt><dd>Meta Ray-Ban Display · DAT 1.0</dd></div>
+          <div><dt>Phone</dt><dd>Android · Kotlin · Compose</dd></div>
+          <div><dt>Ward server</dt><dd>TypeScript · WebSocket</dd></div>
+          <div><dt>Data</dt><dd>Synthetic only</dd></div>
+        </dl>
+      </div>
+      <p class="disclaimer" data-reveal>A hackathon prototype with synthetic data. Not a medical device and not clinically validated. Real use would need nurse co-design, regulatory and data-protection review, hospital identity and EHR integration, and a supervised pilot. The page animation is a concept of the display flow.</p>
     </section>
   </main>
 
@@ -198,6 +155,6 @@
     <p><a href="https://github.com/itsmixu/HospitalOS">GitHub</a><a href="https://mikohur.me">mikohur.me</a></p>
   </footer>
 
-  <script src="/hero.js" type="module"></script>
+  <script src="/app.js" type="module"></script>
 </body>
 </html>
