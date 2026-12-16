@@ -4,8 +4,6 @@ import { DurableObject } from "cloudflare:workers";
 import { z } from "zod";
 import { Ward } from "../server/src/core.ts";
 import { runRules } from "../server/src/assistant.ts";
-// @ts-expect-error bundled as text by wrangler rules
-import page from "../server/public/index.html";
 
 type Env = { WARD: DurableObjectNamespace<WardRoom>; ASSETS: Fetcher };
 
@@ -19,7 +17,7 @@ const assistantAsk = z.object({
 });
 
 const CSP =
-  "default-src 'self'; connect-src 'self' wss:; style-src 'self' 'unsafe-inline'; script-src 'self'";
+  "default-src 'self'; connect-src 'self' wss:; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'";
 
 export class WardRoom extends DurableObject<Env> {
   ward = new Ward();
@@ -88,21 +86,7 @@ export class WardRoom extends DurableObject<Env> {
   }
 }
 
-function demoPage(): string {
-  const ward = new Ward();
-  const options = ward.staff
-    .map((s) => `<option value="${s.id}-demo">${s.name}</option>`)
-    .join("");
-  return (page as string)
-    .replace(
-      /<input\s+id="token"[\s\S]*?\/>/,
-      `<select id="token" aria-label="Sign in as">${options}</select>`,
-    )
-    .replace(
-      "Synthetic development mode · typed input · the glasses assistant may use Claude if the server has an API key",
-      "Junction 2026 · Meta challenge · web version of the ward the glasses connect to. Synthetic data, shared with everyone viewing; open two tabs as different nurses to see requests travel.",
-    );
-}
+const staff = new Ward().staff.map((s) => ({ id: s.id, name: s.name }));
 
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
@@ -112,15 +96,15 @@ export default {
       if (origin && new URL(origin).host !== url.host) return new Response("Origin denied", { status: 403 });
       return env.WARD.get(env.WARD.idFromName("demo")).fetch(req);
     }
-    const headers = { "Cache-Control": "no-store", "Content-Security-Policy": CSP };
-    if (url.pathname === "/")
-      return new Response(demoPage(), { headers: { ...headers, "Content-Type": "text/html; charset=utf-8" } });
-    if (url.pathname === "/client.js") {
-      const r = await env.ASSETS.fetch(req);
-      return new Response(r.body, { status: r.status, headers: { ...headers, "Content-Type": "text/javascript" } });
-    }
-    if (url.pathname === "/health")
-      return Response.json({ ok: true, mode: "synthetic-demo" });
-    return new Response("Not found", { status: 404 });
+    if (url.pathname === "/api/staff") return Response.json(staff, { headers: { "Cache-Control": "no-store" } });
+    if (url.pathname === "/health") return Response.json({ ok: true, mode: "synthetic-demo" });
+    const r = await env.ASSETS.fetch(req);
+    const headers = new Headers(r.headers);
+    headers.set("Content-Security-Policy", CSP);
+    headers.set("X-Content-Type-Options", "nosniff");
+    headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+    if (url.pathname.startsWith("/fonts/")) headers.set("Cache-Control", "public, max-age=31536000, immutable");
+    else headers.set("Cache-Control", "no-cache");
+    return new Response(r.body, { status: r.status, headers });
   },
 };

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HospitalOS: help without leaving the bedside</title>
+  <meta name="description" content="Nurse-to-nurse requests, messages and verified bedside readings on Meta Ray-Ban Display glasses. Local-first, privacy-routed. Built at Junction 2026." />
+  <meta name="theme-color" content="#f6f6f4" />
+  <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111312'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='%2350d6a5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="mark" href="#top" aria-label="HospitalOS home">
+        <span class="mark-glyph" aria-hidden="true"></span>HospitalOS
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#problem">Problem</a>
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="btn btn-ink btn-sm" href="#demo">Try the live ward</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span>Junction 2026 · Meta wearables challenge</p>
+        <h1 class="display">Help, without leaving the bedside.</h1>
+        <p class="lede">
+          HospitalOS puts nurse-to-nurse requests, short messages and verified instrument readings
+          on Meta Ray-Ban Display glasses. A glance shows who received a request, who is coming
+          and when the task is done.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-ink" href="#demo">Try the live ward</a>
+          <a class="btn btn-quiet" href="https://github.com/itsmixu/HospitalOS">Source on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <dl class="facts">
+          <div><dt>Device</dt><dd>Ray-Ban Display</dd></div>
+          <div><dt>Processing</dt><dd>Local-first</dd></div>
+          <div><dt>Data</dt><dd>Synthetic only</dd></div>
+        </dl>
+      </div>
+
+      <figure class="hero-figure" aria-label="Example of the glasses display">
+        <div class="lens lens-hero">
+          <div class="lens-card">
+            <p class="l-meta">Request · Room 12</p>
+            <p class="l-title">Aino needs help</p>
+            <p class="l-body">Help repositioning the patient</p>
+            <div class="l-actions"><span class="l-btn l-btn-primary">Accept</span><span class="l-btn">Decline</span></div>
+          </div>
+          <ol class="l-steps" aria-label="Request status">
+            <li class="on">Sent</li><li class="on">Delivered</li><li>Accepted</li><li>Done</li>
+          </ol>
+        </div>
+        <figcaption>What Ben sees in the right lens. Delivered means his glasses received it, not that he has seen it or accepted it.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Problem -->
+    <section class="section wrap" id="problem">
+      <div class="sec-head">
+        <p class="sec-num">01</p>
+        <h2 class="sec-title">Nurses ask for help all shift, and rarely know whether it is coming.</h2>
+      </div>
+      <div class="cols-3">
+        <article class="point">
+          <h3>Hands are busy</h3>
+          <p>Gloved hands, a patient to hold, equipment to steady. Taking out a phone or walking to a station breaks the task in progress.</p>
+        </article>
+        <article class="point">
+          <h3>Sent is not seen</h3>
+          <p>A call or a page leaves you guessing. Received, accepted and completed are different facts, and they should look different.</p>
+        </article>
+        <article class="point">
+          <h3>Readings get retyped</h3>
+          <p>Some bedside instruments still show values that someone has to read, remember and type in later, away from the patient.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section wrap" id="how">
+      <div class="sec-head">
+        <p class="sec-num">02</p>
+        <h2 class="sec-title">One decision per card. Two or three actions. Nothing that needs a phone.</h2>
+      </div>
+
+      <h3 class="flow-label">Ask for help</h3>
+      <ol class="flow">
+        <li>
+          <div class="lens lens-mini"><div class="lens-card">
+            <p class="l-meta">Heard</p>
+            <p class="l-title">"Two nurses to my room"</p>
+            <p class="l-body">Ben and Sara are free and assigned to this patient.</p>
+            <div class="l-actions"><span class="l-btn l-btn-primary">Send</span><span class="l-btn">Edit</span></div>
+          </div></div>
+          <p class="flow-step"><span>1</span>Ask by voice or tap</p>
+          <p class="flow-text">The server routes to free colleagues assigned to the patient. Nothing sends until you confirm.</p>
+        </li>
+        <li>
+          <div class="lens lens-mini"><div class="lens-card">
+            <p class="l-meta">Room 12</p>
+            <p class="l-title">Received by Ben</p>
+            <p class="l-body">Waiting for him to accept.</p>
+          </div></div>
+          <p class="flow-step"><span>2</span>See it arrive</p>
+          <p class="flow-text">Delivery means the colleague's device got it. It is never shown as acceptance.</p>
+        </li>
+        <li>
+          <div class="lens lens-mini"><div class="lens-card">
+            <p class="l-meta">Room 12</p>
+            <p class="l-title">Ben is coming</p>
+            <p class="l-body">Accepted just now.</p>
+          </div></div>
+          <p class="flow-step"><span>3</span>Know who is coming</p>
+          <p class="flow-text">Acceptance claims the task. Declines and cancellations stay distinct.</p>
+        </li>
+        <li>
+          <div class="lens lens-mini"><div class="lens-card">
+            <p class="l-meta">Room 12</p>
+            <p class="l-title">Done by Ben</p>
+            <p class="l-body">Confirmed by the responder.</p>
+          </div></div>
+          <p class="flow-step"><span>4</span>Close it explicitly</p>
+          <p class="flow-text">Completion is a deliberate action, never inferred from arrival, silence or a lost connection.</p>
+        </li>
+      </ol>
+
+      <h3 class="flow-label">Capture a reading <span class="tag">In development</span></h3>
+      <ol class="flow flow-3">
+        <li>
+          <div class="lens lens-mini"><div class="lens-card lens-aim">
+            <div class="aim" aria-hidden="true"></div>
+            <p class="l-body">Hold steady</p>
+          </div></div>
+          <p class="flow-step"><span>1</span>Look at the display</p>
+          <p class="flow-text">The camera turns on only when you start a capture, reads a few frames and stops.</p>
+        </li>
+        <li>
+          <div class="lens lens-mini"><div class="lens-card">
+            <p class="l-meta">Demo Patient A · 78</p>
+            <p class="l-reading"><span>128<small>/</small>82</span><em>mmHg</em></p>
+            <p class="l-body">Pulse 74 bpm · captured 14:02</p>
+            <div class="l-actions"><span class="l-btn l-btn-primary">Confirm</span><span class="l-btn">Retry</span></div>
+          </div></div>
+          <p class="flow-step"><span>2</span>Verify every value</p>
+          <p class="flow-text">Uncertain digits mean Retry, not a guess. The nurse confirms labels, units and patient.</p>
+        </li>
+        <li>
+          <div class="lens lens-mini"><div class="lens-card">
+            <p class="l-meta">Saved locally</p>
+            <p class="l-title">Attach to request?</p>
+            <p class="l-body">Ben will see the confirmed reading with its capture time.</p>
+            <div class="l-actions"><span class="l-btn l-btn-primary">Attach</span><span class="l-btn">Skip</span></div>
+          </div></div>
+          <p class="flow-step"><span>3</span>Share only by choice</p>
+          <p class="flow-text">A confirmed reading travels with a request only when you attach it.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Privacy -->
+    <section class="section wrap" id="privacy">
+      <div class="sec-head">
+        <p class="sec-num">03</p>
+        <h2 class="sec-title">Privacy is routing you can inspect, not a promise.</h2>
+      </div>
+      <div class="privacy">
+        <ul class="principles">
+          <li><h3>Off by default</h3><p>Camera and microphone stay off until a nurse starts a capture or a short voice command. No ambient listening, face recognition or staff tracking.</p></li>
+          <li><h3>Local first</h3><p>OCR and speech are planned to run on the phone or a ward-local computer. The core workflow needs no cloud model.</p></li>
+          <li><h3>Per-person views</h3><p>The ward server sends each person only what they may see. The ward overview gets rooms and status, with no patient details.</p></li>
+          <li><h3>People decide</h3><p>No diagnosis, no alarms, no inferred care. Every reading and every completed task comes from an explicit confirmation.</p></li>
+        </ul>
+        <div class="table-wrap">
+          <table class="routing">
+            <caption>Where data goes</caption>
+            <thead><tr><th>Data</th><th>Goes to</th><th>Kept</th></tr></thead>
+            <tbody>
+              <tr><td>Camera frames</td><td>Phone memory only</td><td>Released on stop</td></tr>
+              <tr><td>Cropped reading</td><td>Phone, for review</td><td>Until confirm or discard</td></tr>
+              <tr><td>Command audio</td><td>Phone or ward-local recogniser</td><td>Until the text is reviewed</td></tr>
+              <tr><td>Message text</td><td>Sender and named recipient</td><td>Demo session</td></tr>
+              <tr><td>Confirmed reading</td><td>Assigned staff, if attached</td><td>Local until reset</td></tr>
+            </tbody>
+          </table>
+          <p class="note">From the prototype's retention targets. In the live ward below, open "What this browser received" to see the exact payload each person gets.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo -->
+    <section class="section demo-section" id="demo">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-num">04</p>
+          <div>
+            <h2 class="sec-title">The live ward.</h2>
+            <p class="sec-sub">A shared synthetic ward, the same one the glasses connect to. Everyone on this page is in it. Sign in as a nurse, then open a second tab as a colleague and watch a request travel.</p>
+          </div>
+        </div>
+
+        <div class="console" id="console">
+          <div class="console-bar">
+            <div class="signin" role="radiogroup" aria-label="Sign in as" id="signin"></div>
+            <div class="conn">
+              <span class="conn-dot" id="connDot"></span>
+              <span id="connText">Not connected</span>
+              <button class="link-btn" id="reconnect" hidden>Reconnect</button>
+            </div>
+            <a class="btn btn-quiet btn-sm" id="openOther" href="#demo" target="_blank" rel="noopener"><span id="openOtherLabel">Open as a colleague</span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="flash" id="flash" role="status" aria-live="polite"></p>
+
+          <div class="console-body">
+            <div class="console-glasses">
+              <div class="lens lens-live" id="lens" aria-live="polite"></div>
+              <p class="lens-caption" id="lensCaption">Glasses view</p>
+              <form class="ask" id="askForm" autocomplete="off">
+                <label for="askText">Ask the assistant</label>
+                <div class="ask-row">
+                  <input id="askText" maxlength="200" placeholder="Two nurses to my room" />
+                  <button class="btn btn-ink btn-sm" type="submit">Ask</button>
+                </div>
+                <p class="hint">Try "set me busy", "tell Ben bed 3 is ready" or "two nurses to my room". Rule-based on this page; no AI model is called.</p>
+              </form>
+            </div>
+
+            <div class="console-panel">
+              <div class="panel-row panel-me">
+                <div>
+                  <p class="k">Signed in as</p>
+                  <p class="me-name" id="meName">—</p>
+                </div>
+                <div class="seg" role="radiogroup" aria-label="Your availability" id="presence">
+                  <button data-status="free" role="radio">Free</button>
+                  <button data-status="busy" role="radio">Busy</button>
+                </div>
+              </div>
+
+              <form class="panel-block" id="helpForm">
+                <p class="k">Request help</p>
+                <div class="fields">
+                  <label><span>Patient</span><select id="helpPatient"></select></label>
+                  <label><span>Colleague</span><select id="helpTo"></select></label>
+                  <label class="wide"><span>Task</span><input id="helpSummary" maxlength="120" value="Help repositioning the patient" /></label>
+                </div>
+                <button class="btn btn-ink btn-sm" type="submit">Send request</button>
+              </form>
+
+              <div class="panel-block">
+                <p class="k">Requests</p>
+                <ul class="tasks" id="tasks"></ul>
+              </div>
+
+              <div class="panel-split">
+                <div class="panel-block">
+                  <p class="k">Messages</p>
+                  <form class="msg-form" id="msgForm" autocomplete="off">
+                    <select id="msgTo" aria-label="Message recipient"></select>
+                    <input id="msgText" maxlength="200" placeholder="Short message" aria-label="Message" />
+                    <button class="btn btn-quiet btn-sm" type="submit">Send</button>
+                  </form>
+                  <ul class="msgs" id="msgs"></ul>
+                </div>
+                <div class="panel-block">
+                  <p class="k">Staff on the ward</p>
+                  <ul class="staff" id="staff"></ul>
+                </div>
+              </div>
+
+              <details class="payload">
+                <summary>What this browser received</summary>
+                <pre id="payload"></pre>
+              </details>
+            </div>
+          </div>
+        </div>
+        <p class="note demo-note">Synthetic patients and staff. The ward resets when nobody is connected. This web view stands in for a second pair of glasses.</p>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section wrap" id="about">
+      <div class="sec-head">
+        <p class="sec-num">05</p>
+        <h2 class="sec-title">Built in a weekend, scoped for a ward.</h2>
+      </div>
+      <div class="about">
+        <div class="about-text">
+          <p>HospitalOS was built at Junction 2026 for Meta's wearables challenge: everyday, hands-free, first-person value. We chose ward nurses because their hands are busy all shift and their most common request, "can someone help me", rarely gets a clear answer.</p>
+          <p>The prototype runs on real Ray-Ban Display glasses through Meta's Wearables Device Access Toolkit, with an Android companion app and a small TypeScript ward server. Voice commands are transcribed on the glasses and turned into ward actions that go through the same server permission checks as a tap.</p>
+        </div>
+        <dl class="stack">
+          <div><dt>Glasses</dt><dd>Meta Ray-Ban Display, DAT 1.0</dd></div>
+          <div><dt>Phone</dt><dd>Android, Kotlin, Compose</dd></div>
+          <div><dt>Ward server</dt><dd>TypeScript, WebSocket, zod</dd></div>
+          <div><dt>This page</dt><dd>Cloudflare Worker, Durable Object</dd></div>
+        </dl>
+      </div>
+      <aside class="disclaimer">
+        <p class="k">Status</p>
+        <p>A hackathon prototype using synthetic data only. It is not a medical device and has not been clinically validated. Real use would need nurse co-design, a regulatory and data-protection assessment, hospital identity and EHR integration, and a supervised pilot. Existing emergency and nurse-call systems stay authoritative.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <p><span class="mark-glyph" aria-hidden="true"></span>HospitalOS · Junction 2026</p>
+    <p><a href="https://github.com/itsmixu/HospitalOS">GitHub</a><a href="https://mikohur.me">mikohur.me</a></p>
+  </footer>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

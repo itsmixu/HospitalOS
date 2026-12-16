@@ -16,12 +16,16 @@ Display-first nurse-to-nurse communication, with a bedside observation capture f
 
 **Hospital readiness:** the prototype uses synthetic data. A real deployment needs platform-use approval, nurse co-design, security/regulatory assessment, managed identity/devices, EHR integration and a supervised pilot; see SPEC §13. Existing connected monitors should use their direct integrations rather than camera transcription.
 
+**Live site:** <https://hospitalos.mikohur.me> is the project page with a shared synthetic ward you can sign in to (`prototype/web/`, served by the Cloudflare Worker in `prototype/worker/`; deploy with `npx wrangler deploy` from `prototype/`).
+
 ## Repo
 
 | Folder | What |
 |---|---|
 | `prototype/app/` | Android companion app (Kotlin, Meta Wearables Device Access Toolkit) |
 | `prototype/server/` | Local TypeScript/WebSocket ward service and browser responder |
+| `prototype/web/` | Public project page and live ward client (hospitalos.mikohur.me) |
+| `prototype/worker/` | Cloudflare Worker + Durable Object running the public ward |
 | `prototype/demo-data/` | Fake staff, patients, floor plan, wristband QR codes, scenario |
 | `research/` | Challenge brief, judging criteria, smart-glasses research |
 
