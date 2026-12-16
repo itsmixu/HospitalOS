@@ -1,9 +1,7 @@
-import { readFileSync } from "node:fs";
 import { createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
-const seed = JSON.parse(
-  readFileSync(new URL("../../demo-data/ward.json", import.meta.url), "utf8"),
-) as { patients: Patient[]; staff: Staff[] };
+import ward from "../../demo-data/ward.json" with { type: "json" };
+const seed = ward as { patients: Patient[]; staff: Staff[] };
 type Patient = {
   id: string;
   name: string;
