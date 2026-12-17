@@ -17,7 +17,7 @@ const assistantAsk = z.object({
 });
 
 const CSP =
-  "default-src 'self'; connect-src 'self' wss:; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'";
+  "default-src 'self'; connect-src 'self' wss:; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'self' https://mikohur.me http://localhost:*";
 
 export class WardRoom extends DurableObject<Env> {
   ward = new Ward();
