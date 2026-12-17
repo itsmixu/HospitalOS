@@ -39,7 +39,6 @@ const show = (i) => {
   active = i;
   since = performance.now();
   steps.forEach((s, n) => s.classList.toggle("on", n === i));
-  $("#flatLabel").textContent = steps[i].dataset.label;
 };
 steps[0].classList.add("on");
 const io = new IntersectionObserver(
