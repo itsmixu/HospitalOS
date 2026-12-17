@@ -9,6 +9,7 @@
   <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/img/glasses.webp" as="image" type="image/webp" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23032A46'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='%23B8FBEE' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
@@ -29,15 +30,21 @@
   <main id="top">
     <!-- 1. Hero -->
     <section class="hero wrap">
+      <div class="hero-head">
+        <p class="eyebrow"><span class="dot"></span>Junction 2026 · Meta wearables challenge</p>
+        <h1 class="display">Help, <em>without</em> leaving the bedside.</h1>
+      </div>
       <div class="stage" id="stage">
-        <div class="stage-bg" aria-hidden="true"><i class="beam"></i><i class="arc"></i><i class="grain"></i></div>
-        <div class="glasses-host" id="glassesHost" role="img" aria-label="3D model of display glasses seen from behind, with the HospitalOS interface playing in the right lens"></div>
+        <div class="photo">
+          <img src="/img/glasses.webp" width="1280" height="720" alt="View through the right lens of Meta Ray-Ban Display glasses, with the HospitalOS interface shown in the lens" fetchpriority="high" />
+          <canvas id="hud" width="640" height="640" aria-hidden="true"></canvas>
+        </div>
+        <div class="shade" aria-hidden="true"></div>
         <div class="stage-top">
-          <p class="kicker">Junction 2026 · Meta wearables</p>
+          <p class="kicker">Right lens · concept</p>
           <p class="kicker mono" id="stepNum">01 / 08</p>
         </div>
         <div class="stage-bottom">
-          <h1 class="display">Help, <em>without</em><br />leaving the bedside.</h1>
           <div class="step-card" id="stepCard" aria-live="polite">
             <p class="step-name" id="stepName">Home</p>
             <p class="step-text" id="stepText">Free or busy at a glance. Requests and messages one tap away.</p>
@@ -89,7 +96,6 @@
         </div>
         <div class="scrolly-view">
           <div class="lens-panel">
-            <div class="stage-bg" aria-hidden="true"><i class="beam"></i><i class="grain"></i></div>
             <canvas id="flat" width="640" height="640" aria-hidden="true"></canvas>
             <p class="lens-label"><span class="dot"></span>Right lens · <span id="flatLabel">Listen</span></p>
           </div>
@@ -146,7 +152,7 @@
           <div><dt>Data</dt><dd>Synthetic only</dd></div>
         </dl>
       </div>
-      <p class="disclaimer" data-reveal>A hackathon prototype with synthetic data. Not a medical device and not clinically validated. Real use would need nurse co-design, regulatory and data-protection review, hospital identity and EHR integration, and a supervised pilot. The page animation is a concept of the display flow.</p>
+      <p class="disclaimer" data-reveal>A hackathon prototype with synthetic data. Not a medical device and not clinically validated. Real use would need nurse co-design, regulatory and data-protection review, hospital identity and EHR integration, and a supervised pilot. The lens animation is a concept of the display flow. Product photo © Meta, with its original on-lens interface replaced; HospitalOS is not affiliated with Meta or Ray-Ban.</p>
     </section>
   </main>
 

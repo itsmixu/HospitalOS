@@ -208,3 +208,42 @@ em { font-style: italic; }
 @media (max-width: 720px) {
   .stage-top .kicker:first-child { white-space: normal; max-width: 60%; }
 }
+
+/* Photo hero: product photo with the HospitalOS HUD drawn into the lens */
+.stage { container-type: size; background: #44525f; }
+.photo { position: absolute; left: 50%; top: 50%; width: max(100cqw, 177.78cqh); aspect-ratio: 16 / 9; translate: -50% -50%; }
+.photo img { display: block; width: 100%; height: 100%; }
+/* Matches where the original in-lens UI sat in the photo (x 641/1280, y ~475/720). */
+#hud { position: absolute; width: 31%; left: 50.1%; top: 65.5%; translate: -50% -50%; filter: drop-shadow(0 0 10px rgba(184, 251, 238, .18)); }
+.shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(1, 13, 26, .82) 0%, rgba(1, 13, 26, .35) 28%, transparent 48%), linear-gradient(to bottom, rgba(1, 13, 26, .45), transparent 22%); }
+.stage > .shade { position: absolute; }
+
+/* Step panel: the same lens, cropped from the photo */
+.lens-panel { aspect-ratio: 690 / 580; border-radius: 24px; box-shadow: 0 30px 60px -30px rgba(3, 42, 70, .45);
+  background: #44525f url(/img/glasses.webp) 45.8% 85.7% / 185.5% auto no-repeat; }
+.lens-panel canvas { inset: auto; width: 56%; height: auto; aspect-ratio: 1; left: 53.8%; top: 63%; translate: -50% -50%; }
+@media (max-width: 1000px) {
+  .lens-panel { width: 300px; box-shadow: 0 20px 40px -20px rgba(3, 42, 70, .45); }
+}
+@media (max-width: 720px) {
+  #hud { width: 34%; }
+  .lens-panel { width: 290px; }
+}
+
+/* Headline above the photo; photo shown at its native 16:9 */
+.hero { padding-top: 56px; }
+.hero-head { text-align: center; margin-bottom: 44px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--sea); }
+.hero-head .display { margin: 20px auto 0; max-width: 17ch; color: var(--ink); text-shadow: none; font-size: clamp(44px, 5.6vw, 84px); }
+.hero-head .display em { color: var(--sea); }
+.stage { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+.stage-bottom { justify-content: flex-end; }
+.shade { background: linear-gradient(to bottom, rgba(1, 13, 26, .4), transparent 18%); }
+@media (max-width: 720px) {
+  .hero { padding-top: 32px; }
+  .hero-head { margin-bottom: 28px; }
+  .hero-head .display { font-size: 46px; }
+  .stage { aspect-ratio: auto; height: 72vh; min-height: 480px; }
+  .shade { background: linear-gradient(to top, rgba(1, 13, 26, .6), transparent 35%), linear-gradient(to bottom, rgba(1, 13, 26, .4), transparent 18%); }
+}

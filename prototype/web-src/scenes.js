@@ -1,104 +1,12 @@
-// 3D mock of display glasses (chunky glossy acetate, monocular display in the wearer's right lens),
-// seen from behind like the wearer, with the HospitalOS display flow rendered into the lens.
-// Bundled to web/glasses.js by `npm run build:web`.
-import {
-  ACESFilmicToneMapping, AdditiveBlending, CanvasTexture, CylinderGeometry, DirectionalLight, DoubleSide,
-  ExtrudeGeometry, Group, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, PerspectiveCamera, PlaneGeometry,
-  PMREMGenerator, Scene, Shape, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
-} from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-
+// HospitalOS display screens drawn into a 640x640 2D canvas: the right-lens HUD shown over the
+// product photo in the hero and in the step-by-step panel.
 const MINT = "#B8FBEE";
 const TEAL = "#1FADBE";
-
-/* ---------- geometry ---------- */
-
-// Polygon with each corner rounded by radius r (clamped to half the adjacent edges).
-function roundedPath(path, pts, r) {
-  const n = pts.length;
-  const at = (i) => pts[(i + n) % n];
-  for (let i = 0; i < n; i++) {
-    const p = at(i), a = at(i - 1), b = at(i + 1);
-    const rr = Array.isArray(r) ? r[i] : r;
-    const da = p.distanceTo(a), db = p.distanceTo(b);
-    const k = Math.min(rr, da / 2, db / 2);
-    const p1 = p.clone().add(a.clone().sub(p).setLength(k));
-    const p2 = p.clone().add(b.clone().sub(p).setLength(k));
-    if (i === 0) path.moveTo(p1.x, p1.y);
-    else path.lineTo(p1.x, p1.y);
-    path.quadraticCurveTo(p.x, p.y, p2.x, p2.y);
-  }
-  path.closePath();
-  return path;
-}
-const v = (x, y) => new Vector2(x, y);
-const mirror = (pts) => pts.map((p) => v(-p.x, p.y)).reverse();
-
-const CX = 33;
-// Wearer's right lens (x > 0 when seen from behind). Wayfarer-like: wide top, outer corner highest.
-const lensR = [v(CX - 22, 17.5), v(CX + 26, 22), v(CX + 23, -6), v(CX + 15, -19), v(CX, -22), v(CX - 16, -19.5), v(CX - 21.5, -2)];
-const lensL = mirror(lensR);
-
-
-// Right half of the front outline (wearer's right), without the two centre points.
-const rimR = [v(78, 30.5), v(84, 22), v(82, 9), v(CX + 29, -4), v(CX + 22, -22), v(CX, -27.5), v(CX - 20, -24.5), v(7.5, -5), v(3, 6.5)];
-const rimRadii = [10, 6, 8, 18, 14, 22, 14, 8, 5];
-const outline = [v(0, 28), ...rimR, v(0, 8), ...mirror(rimR)];
-const outlineRadii = [0, ...rimRadii, 4, ...[...rimRadii].reverse()];
-
-function buildGlasses(finish) {
-  const g = new Group();
-  const acetate = new MeshPhysicalMaterial({
-    color: finish, roughness: 0.14, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, 
-  });
-  const glass = new MeshPhysicalMaterial({
-    color: "#d8f3f5", roughness: 0.04, metalness: 0, transparent: true, opacity: 0.14, clearcoat: 1, clearcoatRoughness: 0.02,
-    envMapIntensity: 1.4, side: DoubleSide, depthWrite: false,
-  });
-  // Temples: thick near the hinge where the electronics sit, tapering toward the ear.
-  const side = new Shape();
-  roundedPath(side, [v(0, 13), v(38, 12), v(124, 6.5), v(128, 1), v(124, -2.5), v(46, -4), v(0, -8)], [2, 30, 6, 3, 6, 30, 2]);
-  const dark = new MeshPhysicalMaterial({ color: "#020304", roughness: 0.05, clearcoat: 1 });
-
-  const front = roundedPath(new Shape(), outline, outlineRadii);
-  for (const lens of [lensR, lensL]) front.holes.push(roundedPath(new Shape(), lens, 12));
-  g.add(new Mesh(new ExtrudeGeometry(front, { depth: 6.5, bevelEnabled: true, bevelThickness: 1.8, bevelSize: 1.6, bevelSegments: 6, curveSegments: 32 }), acetate));
-
-  const halves = {};
-  for (const s of [1, -1]) {
-    const half = new Group();
-    const lens = s > 0 ? lensR : lensL;
-    const lensGeo = new ExtrudeGeometry(roundedPath(new Shape(), lens.map((p) => p.clone().multiplyScalar(1.02)), 12), { depth: 1, bevelEnabled: false, curveSegments: 32 });
-    lensGeo.translate(0, 0, 2.8);
-    half.add(new Mesh(lensGeo, glass));
-
-    const tg = new ExtrudeGeometry(side, { depth: 5.2, bevelEnabled: true, bevelThickness: 1.2, bevelSize: 1.2, bevelSegments: 4, curveSegments: 20 });
-    tg.rotateY(-Math.PI / 2);
-    const temple = new Mesh(tg, acetate);
-    temple.position.set(s > 0 ? 82 : -76.8, 16, 6);
-    temple.rotation.y = s * 0.06;
-    half.add(temple);
-
-    // Camera on one front corner, capture LED on the other.
-    const r = s > 0 ? 1.4 : 2.6;
-    const c = new Mesh(new CylinderGeometry(r, r, 1, 32), dark);
-    c.rotation.x = Math.PI / 2;
-    c.position.set(s * 70, 21, -2.2);
-    half.add(c);
-
-    g.add(half);
-    halves[s > 0 ? "right" : "left"] = half;
-  }
-  return { group: g, right: halves.right };
-}
 
 /* ---------- display content ---------- */
 
 const S = 640;
-const hudCanvas = document.createElement("canvas");
-hudCanvas.width = hudCanvas.height = S;
-const hudCtx = hudCanvas.getContext("2d");
-let ctx = hudCtx;
+let ctx;
 const ease = (t) => 1 - Math.pow(1 - Math.min(Math.max(t, 0), 1), 3);
 const font = (w, px, fam = "Instrument Sans") => `${w} ${px}px "${fam}", sans-serif`;
 
@@ -280,91 +188,26 @@ export function drawScene(target, i, t, alpha = 1) {
   ctx.globalAlpha = alpha;
   SCENES[i].draw(t);
   ctx.restore();
-  ctx = hudCtx;
 }
 
-/* ---------- mount ---------- */
-
-export function mount(host, { onScene, finish = "#0d0e10" } = {}) {
-  const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-  renderer.outputColorSpace = SRGBColorSpace;
-  renderer.setClearColor(0x000000, 0);
-  host.append(renderer.domElement);
-
-  const scene = new Scene();
-  const pmrem = new PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
-  scene.environmentIntensity = 0.45;
-  const rim = new DirectionalLight(TEAL, 2.2);
-  rim.position.set(-120, 160, -80);
-  scene.add(rim);
-  const key = new DirectionalLight("#ffffff", 0.6);
-  key.position.set(150, 120, 220);
-  scene.add(key);
-
-  const { group: glasses, right } = buildGlasses(finish);
-  scene.add(glasses);
-
-  const tex = new CanvasTexture(hudCanvas);
-  tex.colorSpace = SRGBColorSpace;
-  const hud = new Mesh(
-    new PlaneGeometry(38, 38),
-    new MeshBasicMaterial({ map: tex, transparent: true, blending: AdditiveBlending, depthWrite: false, toneMapped: false }),
-  );
-  // Virtual image sits just past the lens, a little below and outward of its centre.
-  hud.position.set(CX + 2, -1.5, 1.2);
-  right.add(hud);
-
-  const camera = new PerspectiveCamera(28, 1, 1, 2000);
-  const from = { pos: new Vector3(-30, 70, 330), look: new Vector3(0, -2, 20) };
-  const to = { pos: new Vector3(58, 16, 235), look: new Vector3(14, -6, 0) };
-  const pos = new Vector3(), look = new Vector3();
-  const mouse = new Vector2(), smooth = new Vector2();
-  addEventListener("pointermove", (e) => mouse.set(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5));
-
-  function resize() {
-    const w = host.clientWidth, h = host.clientHeight;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    // Keep the lens framed on narrow screens.
-    camera.fov = w / h < 1 ? 40 : 28;
-    camera.updateProjectionMatrix();
-  }
-  new ResizeObserver(resize).observe(host);
-  resize();
-
-  let idx = -1, sceneStart = 0, start = performance.now(), running = false, raf = 0;
-  function frame(now) {
+// Loop all scenes in a canvas; calls onScene when a new one starts. Pauses while off screen.
+export function loop(canvas, onScene) {
+  const c = canvas.getContext("2d");
+  let idx = -1, start = 0, raf = 0, running = false;
+  const frame = (now) => {
     raf = requestAnimationFrame(frame);
-    const intro = ease((now - start - 200) / 2600);
-    smooth.lerp(mouse, 0.05);
-    pos.lerpVectors(from.pos, to.pos, intro).add(new Vector3(-smooth.x * 26, smooth.y * 16, 0));
-    look.lerpVectors(from.look, to.look, intro);
-    camera.position.copy(pos);
-    camera.lookAt(look);
-    glasses.rotation.z = Math.sin(now / 2400) * 0.008;
-    glasses.position.y = Math.sin(now / 1900) * 0.6;
-
-    if (intro > 0.55) {
-      if (idx < 0 || now - sceneStart > SCENES[idx].ms) {
-        idx = (idx + 1) % SCENES.length;
-        sceneStart = now;
-        onScene?.(idx, SCENES[idx]);
-      }
-      const t = now - sceneStart;
-      const sc = SCENES[idx];
-      const fade = Math.min(ease(t / 380), ease((sc.ms - t) / 300));
-      drawScene(hudCtx, idx, t, fade);
-      tex.needsUpdate = true;
+    if (idx < 0 || now - start > SCENES[idx].ms) {
+      idx = (idx + 1) % SCENES.length;
+      start = now;
+      onScene?.(idx, SCENES[idx]);
     }
-    renderer.render(scene, camera);
-  }
+    const t = now - start, ms = SCENES[idx].ms;
+    drawScene(c, idx, t, Math.min(ease(t / 380), ease((ms - t) / 300)));
+  };
   const play = () => { if (!running) { running = true; raf = requestAnimationFrame(frame); } };
   const pause = () => { running = false; cancelAnimationFrame(raf); };
-  new IntersectionObserver(([e]) => (e.isIntersecting ? play() : pause())).observe(host);
+  new IntersectionObserver(([e]) => (e.isIntersecting && !document.hidden ? play() : pause())).observe(canvas);
   document.addEventListener("visibilitychange", () => (document.hidden ? pause() : play()));
-  return { play, pause };
 }
+
+

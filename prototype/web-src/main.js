@@ -1,4 +1,4 @@
-import { mount, drawScene, SCENES } from "./glasses.js";
+import { loop, drawScene, SCENES } from "./scenes.js";
 
 const $ = (s) => document.querySelector(s);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -16,8 +16,7 @@ const CAPTIONS = [
 
 await document.fonts.ready;
 
-/* Hero: 3D glasses */
-const stage = $("#stage");
+/* Hero: the interface plays in the lens of the product photo */
 function onScene(i, sc) {
   $("#stepNum").textContent = `${String(i + 1).padStart(2, "0")} / ${String(SCENES.length).padStart(2, "0")}`;
   const cap = $("#stepCard");
@@ -27,14 +26,8 @@ function onScene(i, sc) {
   $("#stepName").textContent = sc.label;
   $("#stepText").textContent = CAPTIONS[i];
 }
-try {
-  const gl = document.createElement("canvas").getContext("webgl2");
-  if (!gl) throw Error("no webgl2");
-  mount($("#glassesHost"), { onScene });
-  stage.classList.add("has-3d");
-} catch {
-  stage.classList.add("no-3d");
-}
+if (reduced) drawScene($("#hud").getContext("2d"), 4, SCENES[4].ms - 1);
+else loop($("#hud"), onScene);
 
 /* How it works: scroll-driven display */
 const flat = $("#flat");
